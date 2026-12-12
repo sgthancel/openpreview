@@ -10,8 +10,9 @@ server, and shows the real, fully interactive site in an iframe.
 
 > **Status: early (v0.1).** The engine and Preview Studio work end to end with the
 > **local** runtime and pass the compatibility suite below. The **Vercel Sandbox** runtime
-> is implemented but not yet verified in production. The npm packages
-> (`@openverb/preview-*`) are built and tested but not yet published.
+> is implemented but not yet verified in production. The engine is
+> [published on npm](https://www.npmjs.com/package/@openverb/preview-runtime) as
+> `@openverb/preview-*` (v0.1.0).
 
 ## Why OpenPreview exists
 
@@ -141,8 +142,8 @@ tests/           unit (vitest) and compatibility/e2e (Playwright)
 
 ## Packages
 
-OpenPreview ships as five small packages under the `@openverb` scope. Install only what you
-need:
+OpenPreview ships as five small packages on npm under the `@openverb` scope. Install only
+what you need:
 
 | Package | What it does | Runs in |
 |---|---|---|
@@ -262,7 +263,7 @@ rebuild preview infrastructure.
 - [ ] More frameworks: SvelteKit, Nuxt, Remix, Next Pages Router, split-port Express + Vite
 - [ ] Surface in-page build errors (Vite / Next overlays) in the execution log
 - [x] Publishable `@openverb/preview-*` packages (ESM, CJS, types), tested from tarballs
-- [ ] Publish them to npm
+- [x] Published to npm (v0.1.0)
 - [ ] Optional OpenVerb integration and `.ov` preview workflows
 - [ ] First integration: FolderCopilot
 
