@@ -1,8 +1,8 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { PreviewStep, Project } from "@openpreview/core";
-import { buildTree, fromFileList, fromZip, type TreeNode } from "@openpreview/importer";
-import { OpenPreview, usePreviewSession, type Viewport } from "@openpreview/react";
+import type { PreviewStep, Project } from "@openverb/preview-core";
+import { buildTree, fromFileList, fromZip, type TreeNode } from "@openverb/preview-importer";
+import { OpenPreview, usePreviewSession, type Viewport } from "@openverb/preview-react";
 import { PromptDialog } from "./prompt-dialog";
 
 const STEP_LABELS: [PreviewStep, string][] = [

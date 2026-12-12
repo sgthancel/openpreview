@@ -13,3 +13,5 @@ fixtures/**/dist
 fixtures/**/.astro
 .openpreview-sessions
 *.tsbuildinfo
+.packs
+packages/*/dist

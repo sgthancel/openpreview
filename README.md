@@ -10,7 +10,8 @@ server, and shows the real, fully interactive site in an iframe.
 
 > **Status: early (v0.1).** The engine and Preview Studio work end to end with the
 > **local** runtime and pass the compatibility suite below. The **Vercel Sandbox** runtime
-> is implemented but not yet verified in production. Packages are not yet on npm.
+> is implemented but not yet verified in production. The npm packages
+> (`@openverb/preview-*`) are built and tested but not yet published.
 
 ## Why OpenPreview exists
 
@@ -93,17 +94,27 @@ pnpm dev            # Studio on http://localhost:4000
 Click **Samples** to run a bundled fixture, or use **Import folder / Import ZIP / Import
 repo** on your own project.
 
-> **The local runtime is not a sandbox.** It runs imported code as ordinary processes on
-> your machine with a stripped environment but no real isolation. Only run projects you
-> trust. It is disabled when `NODE_ENV=production` unless `OPENPREVIEW_ALLOW_LOCAL=1`,
-> and enabling it there is not a substitute for a sandbox.
+## Bring your own runtime
 
-### Vercel Sandbox runtime (experimental)
+OpenPreview is a **library, not a hosted service**. There is no OpenPreview server and no
+OpenPreview account. Whoever integrates it decides where imported projects run, and pays
+for that runtime if it costs anything.
 
-Each project runs in its own Firecracker microVM. Provide either `VERCEL_OIDC_TOKEN`
-(automatic on Vercel, or `vercel env pull`) or `VERCEL_TOKEN` + `VERCEL_TEAM_ID` +
-`VERCEL_PROJECT_ID`. Choose a runtime with `OPENPREVIEW_RUNTIME=vercel-sandbox|local`, or
-leave it unset to use the first available one.
+| Runtime adapter | Where projects run | Isolation | Cost and setup |
+|---|---|---|---|
+| `local` | child processes on the same machine | **none** | free; nothing to set up |
+| `vercel-sandbox` *(experimental)* | a Firecracker microVM in your own Vercel account | yes | billed by Vercel to you; install `@vercel/sandbox`, set `VERCEL_OIDC_TOKEN` (or `VERCEL_TOKEN` + `VERCEL_TEAM_ID` + `VERCEL_PROJECT_ID`) |
+| your own | Docker, WebContainers, another cloud sandbox… | up to you | implement the `RuntimeAdapter` interface |
+
+Choose one with `OPENPREVIEW_RUNTIME=local|vercel-sandbox` or per call
+(`runPreview(project, emit, { adapter })`); otherwise the first available one is used.
+
+> **The local runtime is not a sandbox.** It runs imported code as ordinary processes with
+> a stripped environment but no real isolation, so only run projects you trust. It's ideal
+> for development, desktop apps and CI. It is disabled when `NODE_ENV=production` unless
+> `OPENPREVIEW_ALLOW_LOCAL=1`, and enabling it there is not a substitute for a sandbox.
+> Serverless hosts (such as Vercel functions) can't keep a dev server running, so
+> production web apps need a sandbox adapter.
 
 ## How it works
 
@@ -118,25 +129,41 @@ runtime.
 
 ```
 packages/
-  core/          shared types: Project, DetectionResult, PreviewEvent…
-  importer/      folder, ZIP and GitHub import; strips wrapper folders
-  detector/      framework, package manager, install and dev commands, blockers
-  runtime/       RuntimeAdapter interface, local + Vercel Sandbox adapters, pipeline
-  diagnostics/   classifies failures from logs
-  preview-react/ <OpenPreview/> iframe component + usePreviewSession hook
+  core/          @openverb/preview-core      shared types
+  importer/      @openverb/preview-importer  folder, ZIP and GitHub import
+  detector/      @openverb/preview-detector  framework, package manager, commands, blockers
+  runtime/       @openverb/preview-runtime   pipeline, runtime adapters, diagnostics
+  preview-react/ @openverb/preview-react     <OpenPreview/> iframe + usePreviewSession hook
 apps/studio/     Next.js Preview Studio (deployable to Vercel)
 fixtures/        regression websites; fixtures/community/ = sites from other agents
 tests/           unit (vitest) and compatibility/e2e (Playwright)
 ```
 
-Runtimes are adapters behind one interface, so new providers (Docker, WebContainers,
-other cloud sandboxes) can be added without touching the UI.
+## Packages
+
+OpenPreview ships as five small packages under the `@openverb` scope. Install only what you
+need:
+
+| Package | What it does | Runs in |
+|---|---|---|
+| [`@openverb/preview-runtime`](packages/runtime) | the engine: run a project, get a preview URL | Node (server) |
+| [`@openverb/preview-react`](packages/preview-react) | `<OpenPreview/>` component and `usePreviewSession` hook | React |
+| [`@openverb/preview-importer`](packages/importer) | folder, ZIP and GitHub import | browser + Node |
+| [`@openverb/preview-detector`](packages/detector) | framework and command detection only | anywhere |
+| [`@openverb/preview-core`](packages/core) | shared types (installed automatically) | anywhere |
+
+Each ships ESM, CommonJS and TypeScript types. A typical web app installs:
+
+```bash
+npm install @openverb/preview-runtime @openverb/preview-importer @openverb/preview-react
+npm install @vercel/sandbox   # only if you use the Vercel Sandbox runtime
+```
 
 ## Using the engine
 
 ```ts
-import { fromZip } from "@openpreview/importer";
-import { runPreview } from "@openpreview/runtime";
+import { fromZip } from "@openverb/preview-importer";
+import { runPreview } from "@openverb/preview-runtime";
 
 const project = fromZip(zipBytes, "my-site");
 const { url, session } = await runPreview(project, (event) => console.log(event));
@@ -144,9 +171,10 @@ const { url, session } = await runPreview(project, (event) => console.log(event)
 await session.stop();
 ```
 
-In React, `usePreviewSession("/api/sessions")` drives a session against the Studio API and
-`<OpenPreview url={previewUrl} viewport="desktop" />` renders it. These packages are used
-from this repository for now; npm publishing is planned.
+In React, `usePreviewSession("/api/sessions")` drives a session against a server endpoint and
+`<OpenPreview url={previewUrl} viewport="desktop" />` renders it. The
+[runtime package README](packages/runtime#endpoint-for-openverbpreview-react) has a
+copy-paste Next.js endpoint for the hook.
 
 ## Tested against real websites
 
@@ -233,7 +261,8 @@ rebuild preview infrastructure.
 - [ ] Verify Vercel Sandbox in production; run the suite against a deployment
 - [ ] More frameworks: SvelteKit, Nuxt, Remix, Next Pages Router, split-port Express + Vite
 - [ ] Surface in-page build errors (Vite / Next overlays) in the execution log
-- [ ] Publish `@openpreview/*` packages to npm, with integration docs
+- [x] Publishable `@openverb/preview-*` packages (ESM, CJS, types), tested from tarballs
+- [ ] Publish them to npm
 - [ ] Optional OpenVerb integration and `.ov` preview workflows
 - [ ] First integration: FolderCopilot
 

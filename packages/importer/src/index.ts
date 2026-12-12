@@ -1,5 +1,5 @@
 import { unzipSync, zipSync } from "fflate";
-import type { Project, ProjectFile } from "@openpreview/core";
+import type { Project, ProjectFile } from "@openverb/preview-core";
 
 /** Paths that are never imported: generated output, dependencies, VCS data. */
 export const IGNORE_RE = /(^|\/)(node_modules|\.git|\.next|\.nuxt|\.svelte-kit|\.astro|\.vercel|\.turbo|\.cache|\.parcel-cache|dist|build|out|coverage|__MACOSX)(\/|$)|(^|\/)\.DS_Store$/;

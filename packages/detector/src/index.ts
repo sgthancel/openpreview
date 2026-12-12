@@ -1,4 +1,4 @@
-import type { Command, DetectionResult, Framework, PackageManager } from "@openpreview/core";
+import type { Command, DetectionResult, Framework, PackageManager } from "@openverb/preview-core";
 
 /** Minimal read-only view of a project for detection. */
 export interface FileView {

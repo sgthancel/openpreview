@@ -1,14 +1,78 @@
 {
-  "name": "@openpreview/react",
+  "name": "@openverb/preview-react",
   "version": "0.1.0",
   "license": "MIT",
+  "author": "sgthancel",
+  "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/preview-react#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openpreview.git",
+    "directory": "packages/preview-react"
+  },
+  "bugs": {
+    "url": "https://github.com/sgthancel/openpreview/issues"
+  },
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "React component and hook for OpenPreview: render a live website preview in an isolated iframe and drive preview sessions.",
+  "keywords": [
+    "openpreview",
+    "website-preview",
+    "preview",
+    "dev-server",
+    "sandbox",
+    "ai-coding",
+    "openverb",
+    "react",
+    "iframe",
+    "component"
+  ],
   "main": "src/index.tsx",
   "types": "src/index.tsx",
-  "exports": { ".": "./src/index.tsx" },
-  "dependencies": {
-    "@openpreview/core": "workspace:*",
-    "@openpreview/importer": "workspace:*"
+  "exports": {
+    ".": "./src/index.tsx"
   },
-  "peerDependencies": { "react": ">=18" }
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "tsup"
+  },
+  "dependencies": {
+    "@openverb/preview-core": "workspace:^",
+    "@openverb/preview-importer": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  }
 }

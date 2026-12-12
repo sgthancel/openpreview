@@ -1,10 +1,71 @@
 {
-  "name": "@openpreview/detector",
+  "name": "@openverb/preview-detector",
   "version": "0.1.0",
   "license": "MIT",
+  "author": "sgthancel",
+  "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/detector#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openpreview.git",
+    "directory": "packages/detector"
+  },
+  "bugs": {
+    "url": "https://github.com/sgthancel/openpreview/issues"
+  },
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Detect a website project's framework, package manager and native install/dev commands (Vite, Next.js, Astro, Vue, Svelte, Node…).",
+  "keywords": [
+    "openpreview",
+    "website-preview",
+    "preview",
+    "dev-server",
+    "sandbox",
+    "ai-coding",
+    "openverb",
+    "framework-detection",
+    "vite",
+    "nextjs",
+    "astro"
+  ],
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@openpreview/core": "workspace:*" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "tsup"
+  },
+  "dependencies": {
+    "@openverb/preview-core": "workspace:^"
+  }
 }

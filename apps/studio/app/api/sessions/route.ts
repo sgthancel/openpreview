@@ -1,6 +1,6 @@
-import { fromZip, ImportError } from "@openpreview/importer";
-import { runPreview } from "@openpreview/runtime";
-import type { PreviewEvent } from "@openpreview/core";
+import { fromZip, ImportError } from "@openverb/preview-importer";
+import { runPreview } from "@openverb/preview-runtime";
+import type { PreviewEvent } from "@openverb/preview-core";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

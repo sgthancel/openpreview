@@ -1,13 +1,14 @@
-import type { Command, DetectionResult, PreviewEvent, Project } from "@openpreview/core";
-import { detect, resolveCommand } from "@openpreview/detector";
-import { fileView } from "@openpreview/importer";
-import { diagnose } from "@openpreview/diagnostics";
+import type { Command, DetectionResult, PreviewEvent, Project } from "@openverb/preview-core";
+import { detect, resolveCommand } from "@openverb/preview-detector";
+import { fileView } from "@openverb/preview-importer";
+import { diagnose } from "./diagnostics";
 import { STATIC_SERVER_PATH, STATIC_SERVER_SOURCE } from "./static-server";
 import type { RuntimeAdapter, RuntimeSession } from "./types";
 import { localAdapter } from "./adapters/local";
 import { vercelSandboxAdapter } from "./adapters/vercel-sandbox";
 
 export * from "./types";
+export { diagnose } from "./diagnostics";
 export { localAdapter, vercelSandboxAdapter };
 export { STATIC_SERVER_SOURCE, STATIC_SERVER_PATH };
 

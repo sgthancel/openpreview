@@ -1,4 +1,4 @@
-import type { Command, ProjectFile } from "@openpreview/core";
+import type { Command, ProjectFile } from "@openverb/preview-core";
 
 export interface ExecOptions {
   env?: Record<string, string>;

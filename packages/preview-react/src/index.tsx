@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import type { DetectionResult, PreviewEvent, Project } from "@openpreview/core";
-import { toZip } from "@openpreview/importer";
+import type { DetectionResult, PreviewEvent, Project } from "@openverb/preview-core";
+import { toZip } from "@openverb/preview-importer";
 
 export type Viewport = "desktop" | "tablet" | "mobile";
 const WIDTHS: Record<Viewport, string> = { desktop: "100%", tablet: "820px", mobile: "390px" };

@@ -6,12 +6,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
-    "@openpreview/core",
-    "@openpreview/detector",
-    "@openpreview/diagnostics",
-    "@openpreview/importer",
-    "@openpreview/react",
-    "@openpreview/runtime",
+    "@openverb/preview-core",
+    "@openverb/preview-detector",
+    "@openverb/preview-importer",
+    "@openverb/preview-react",
+    "@openverb/preview-runtime",
   ],
   serverExternalPackages: ["@vercel/sandbox"],
   outputFileTracingRoot: path.join(here, "../.."),

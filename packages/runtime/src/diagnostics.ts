@@ -1,4 +1,4 @@
-import type { Diagnosis } from "@openpreview/core";
+import type { Diagnosis } from "@openverb/preview-core";
 
 /** Classify a failure from collected log output so users get an actionable message, not a blank iframe. */
 export function diagnose(log: string, phase: string): Diagnosis {

@@ -1,10 +1,71 @@
 {
-  "name": "@openpreview/importer",
+  "name": "@openverb/preview-importer",
   "version": "0.1.0",
   "license": "MIT",
+  "author": "sgthancel",
+  "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/importer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openpreview.git",
+    "directory": "packages/importer"
+  },
+  "bugs": {
+    "url": "https://github.com/sgthancel/openpreview/issues"
+  },
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Import website projects for OpenPreview from a folder, a ZIP or a GitHub repository. Works in the browser and Node.",
+  "keywords": [
+    "openpreview",
+    "website-preview",
+    "preview",
+    "dev-server",
+    "sandbox",
+    "ai-coding",
+    "openverb",
+    "zip",
+    "github",
+    "import"
+  ],
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@openpreview/core": "workspace:*", "fflate": "^0.8.2" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "tsup"
+  },
+  "dependencies": {
+    "@openverb/preview-core": "workspace:^",
+    "fflate": "^0.8.2"
+  }
 }

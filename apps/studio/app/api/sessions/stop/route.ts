@@ -1,4 +1,4 @@
-import { adapters } from "@openpreview/runtime";
+import { adapters } from "@openverb/preview-runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -4,7 +4,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import type { Command, ProjectFile } from "@openpreview/core";
+import type { Command, ProjectFile } from "@openverb/preview-core";
 import type { ExecOptions, RunningProcess, RuntimeAdapter, RuntimeSession } from "../types";
 
 /**

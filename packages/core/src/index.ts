@@ -1,5 +1,5 @@
 /**
- * @openpreview/core — shared, dependency-free types used by every OpenPreview package.
+ * @openverb/preview-core — shared, dependency-free types used by every OpenPreview package.
  */
 
 /** A single file of an imported project. Paths are POSIX, relative to the project root. */

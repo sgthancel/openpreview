@@ -1,5 +1,5 @@
 {
-  "name": "@openpreview/studio",
+  "name": "openpreview-studio",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -9,12 +9,12 @@
     "start": "next start -p 4000"
   },
   "dependencies": {
-    "@openpreview/core": "workspace:*",
-    "@openpreview/detector": "workspace:*",
-    "@openpreview/diagnostics": "workspace:*",
-    "@openpreview/importer": "workspace:*",
-    "@openpreview/react": "workspace:*",
-    "@openpreview/runtime": "workspace:*",
+    "@openverb/preview-core": "workspace:*",
+    "@openverb/preview-detector": "workspace:*",
+    
+    "@openverb/preview-importer": "workspace:*",
+    "@openverb/preview-react": "workspace:*",
+    "@openverb/preview-runtime": "workspace:*",
     "@vercel/sandbox": "^1.0.0",
     "fflate": "^0.8.2",
     "next": "^15.1.0",

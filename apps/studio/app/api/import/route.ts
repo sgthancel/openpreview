@@ -1,5 +1,5 @@
-import { fromGitHub, toZip, ImportError } from "@openpreview/importer";
-import { adapters } from "@openpreview/runtime";
+import { fromGitHub, toZip, ImportError } from "@openverb/preview-importer";
+import { adapters } from "@openverb/preview-runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

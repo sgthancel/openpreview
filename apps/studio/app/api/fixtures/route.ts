@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { toZip, IGNORE_RE } from "@openpreview/importer";
+import { toZip, IGNORE_RE } from "@openverb/preview-importer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

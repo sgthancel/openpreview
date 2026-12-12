@@ -1,9 +1,65 @@
 {
-  "name": "@openpreview/core",
+  "name": "@openverb/preview-core",
   "version": "0.1.0",
   "license": "MIT",
+  "author": "sgthancel",
+  "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openpreview.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/sgthancel/openpreview/issues"
+  },
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Shared types for OpenPreview, the framework-independent website preview engine.",
+  "keywords": [
+    "openpreview",
+    "website-preview",
+    "preview",
+    "dev-server",
+    "sandbox",
+    "ai-coding",
+    "openverb",
+    "types"
+  ],
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "exports": { ".": "./src/index.ts" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "tsup"
+  }
 }
