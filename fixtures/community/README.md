@@ -10,6 +10,9 @@ fixtures/community/
   manus-landing-page/
 ```
 
+To have an agent build a test site, paste the prompt in [AGENT_PROMPT.md](AGENT_PROMPT.md).
+It asks for a normal project plus the test hooks and `openpreview.expect.json` described below.
+
 Every folder here automatically:
 
 - appears in the Studio's **Samples** menu, and
