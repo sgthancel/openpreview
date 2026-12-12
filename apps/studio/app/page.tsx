@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PreviewStep, Project } from "@openpreview/core";
 import { buildTree, fromFileList, fromZip, type TreeNode } from "@openpreview/importer";
 import { OpenPreview, usePreviewSession, type Viewport } from "@openpreview/react";
+import { PromptDialog } from "./prompt-dialog";
 
 const STEP_LABELS: [PreviewStep, string][] = [
   ["detect", "Detect framework"],
@@ -26,6 +27,7 @@ const I = {
   desktop: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>,
   tablet: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M11 18h2" /></svg>,
   mobile: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></svg>,
+  prompt: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="8" y="3" width="8" height="4" rx="1" /><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M8 12h8M8 16h5" /></svg>,
   lock: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>,
 };
 
@@ -60,7 +62,7 @@ export default function Studio() {
   const [reloadKey, setReloadKey] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [logsOpen, setLogsOpen] = useState(true);
-  const [modal, setModal] = useState<null | "github" | "samples">(null);
+  const [modal, setModal] = useState<null | "github" | "samples" | "prompt">(null);
   const [ghUrl, setGhUrl] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [samples, setSamples] = useState<Sample[]>([]);
@@ -175,6 +177,7 @@ export default function Studio() {
         <button id="import-folder" className="btn" disabled={!!busy} onClick={() => folderInput.current?.click()}>{I.folder}<span className="hide-sm">Import folder</span></button>
         <button id="import-zip" className="btn" disabled={!!busy} onClick={() => zipInput.current?.click()}>{I.zip}<span className="hide-sm">Import ZIP</span></button>
         <button id="import-github" className="btn" disabled={!!busy} onClick={() => setModal("github")}>{I.git}<span className="hide-sm">Import repo</span></button>
+        <button id="open-prompt" className="btn" onClick={() => setModal("prompt")} title="Copy a prompt that makes another coding agent build a test site">{I.prompt}<span className="hide-sm">Test prompt</span></button>
         {samples.length > 0 && <button id="open-samples" className="btn primary" disabled={!!busy} onClick={() => setModal("samples")}>{I.box}<span className="hide-sm">Samples</span></button>}
         <input ref={folderInput} type="file" hidden multiple {...({ webkitdirectory: "", directory: "" } as any)} onChange={(e) => { onFolder(e.target.files); e.target.value = ""; }} />
         <input ref={zipInput} id="zip-input" type="file" hidden accept=".zip,application/zip" onChange={(e) => { onZip(e.target.files); e.target.value = ""; }} />
@@ -250,6 +253,7 @@ export default function Studio() {
                     <button className="btn primary" onClick={() => folderInput.current?.click()}>{I.folder}Import folder</button>
                     <button className="btn" onClick={() => zipInput.current?.click()}>{I.zip}Import ZIP</button>
                     <button className="btn" onClick={() => setModal("github")}>{I.git}GitHub repo</button>
+                    <button className="btn" onClick={() => setModal("prompt")}>{I.prompt}Get a test prompt</button>
                   </div>
                   <p style={{ marginTop: 18, fontSize: 12 }}>…or drop a folder / ZIP anywhere on this window.</p>
                 </div>
@@ -290,6 +294,7 @@ export default function Studio() {
           </div>
         </div>
       )}
+      {modal === "prompt" && <PromptDialog onClose={() => setModal(null)} />}
       {modal === "samples" && (
         <div className="modal-bg" onClick={() => setModal(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>

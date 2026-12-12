@@ -15,7 +15,10 @@ const nextConfig = {
   ],
   serverExternalPackages: ["@vercel/sandbox"],
   outputFileTracingRoot: path.join(here, "../.."),
-  outputFileTracingIncludes: { "/api/fixtures": ["../../fixtures/**/*"] },
+  outputFileTracingIncludes: {
+    "/api/fixtures": ["../../fixtures/**/*"],
+    "/api/agent-prompt": ["../../fixtures/community/AGENT_PROMPT.md"],
+  },
 };
 
 export default nextConfig;

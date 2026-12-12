@@ -10,7 +10,9 @@ fixtures/community/
   manus-landing-page/
 ```
 
-To have an agent build a test site, paste the prompt in [AGENT_PROMPT.md](AGENT_PROMPT.md).
+To have an agent build a test site, click **Test prompt** in the Studio header (pick a stack
+and idea, then **Copy prompt**), or copy it from [AGENT_PROMPT.md](AGENT_PROMPT.md). The
+Studio reads that file, so editing it changes the in-app prompt too.
 It asks for a normal project plus the test hooks and `openpreview.expect.json` described below.
 
 Every folder here automatically:

@@ -20,32 +20,19 @@ APP IDEA: <fill in, e.g. "a recipe browser with a favourites list">
 
 Requirements:
 
-1. A normal, self-contained project for that stack. Use the stack's usual structure,
-   config files and scripts, as you would for any real project. Do not add special
-   configuration for any particular preview or hosting tool.
-2. It must run with only the standard commands for the stack (for Node projects:
-   install dependencies, then `npm run dev`). No database, no API keys, no paid
-   services, and no environment variables are required. Use in-memory or hard-coded
-   sample data instead.
-3. Make it look finished: real styling (whatever styling approach is normal for the
-   stack), at least one image or icon file served from the project itself, and at least
-   one interactive element.
-4. If the stack supports more than one page or route, include at least two
-   (for example "/" and "/about") with working links between them.
-5. If the stack includes a backend (Express, Next.js API routes, etc.), include at least
-   one GET endpoint that returns JSON.
+1. A normal, self-contained project for that stack. Use the stack's usual structure, config files and scripts, as you would for any real project. Do not add special configuration for any particular preview or hosting tool.
+2. It must run with only the standard commands for the stack (for Node projects: install dependencies, then `npm run dev`). No database, no API keys, no paid services, and no environment variables are required. Use in-memory or hard-coded sample data instead.
+3. Make it look finished: real styling (whatever styling approach is normal for the stack), at least one image or icon file served from the project itself, and at least one interactive element.
+4. If the stack supports more than one page or route, include at least two (for example "/" and "/about") with working links between them.
+5. If the stack includes a backend (Express, Next.js API routes, etc.), include at least one GET endpoint that returns JSON.
 
 Test hooks. Add these exact HTML ids; they are the only extra things I need:
 
-- `id="op-marker"` on the main heading of the home page. Give that heading an explicit
-  text colour in your styles.
-- `id="op-button"` on a button on the home page, and `id="op-result"` on an element whose
-  text changes when the button is clicked.
+- `id="op-marker"` on the main heading of the home page. Give that heading an explicit text colour in your styles.
+- `id="op-button"` on a button on the home page, and `id="op-result"` on an element whose text changes when the button is clicked.
 - `id="op-page"` on the main heading of the second page (if there is one).
 
-Also create a file named `openpreview.expect.json` in the project root (next to
-package.json or index.html) that describes those hooks. Use this shape and remove any
-field that does not apply:
+Also create a file named `openpreview.expect.json` in the project root (next to package.json or index.html) that describes those hooks. Use this shape and remove any field that does not apply:
 
 {
   "title": "<short name of the project>",
@@ -58,12 +45,9 @@ field that does not apply:
   "api": { "path": "<path of the GET endpoint, e.g. /api/health>", "contains": "<a string the response always contains>" }
 }
 
-Make sure every value in that file is exactly right for the code you wrote: the text must
-match character for character, and "click.expect" must be the result of a single click.
+Make sure every value in that file is exactly right for the code you wrote: the text must match character for character, and "click.expect" must be the result of a single click.
 
-When you finish, give me the complete project with every file, but without
-node_modules, build output or other generated folders. Also tell me, in one or two
-lines, which framework and versions you used.
+When you finish, give me the complete project with every file, but without node_modules, build output or other generated folders. Also tell me, in one or two lines, which framework and versions you used.
 ````
 
 ---

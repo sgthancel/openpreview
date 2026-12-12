@@ -36,3 +36,28 @@ test("unsupported projects are reported, not silently broken", async ({ page }) 
   await expect(page.locator("#status-pill")).toHaveText(/error/i, { timeout: 30_000 });
   await expect(page.locator("#error-card")).toContainText(/Python/);
 });
+
+test("test prompt dialog fills placeholders and copies the prompt", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.click("#open-prompt");
+  const text = page.locator("#prompt-text");
+  await expect(text).toHaveValue(/^Build a small but complete website/);
+  await expect(text).toHaveValue(/openpreview\.expect\.json/);
+
+  await page.selectOption("#prompt-stack", { label: "Svelte 5 + Vite" });
+  await page.selectOption("#prompt-idea", { label: "Todo list with filters" });
+  await expect(text).toHaveValue(/^STACK: Svelte 5 \+ Vite$/m);
+  await expect(text).toHaveValue(/^APP IDEA: Todo list with filters$/m);
+
+  // Natural variant: no test hooks.
+  await page.uncheck("#prompt-hooks");
+  await expect(text).not.toHaveValue(/op-marker/);
+  await page.check("#prompt-hooks");
+
+  await page.click("#prompt-copy");
+  await expect(page.locator("#prompt-copy")).toHaveText(/copied/i);
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  // The OS clipboard may hand text back with CRLF line endings (Windows).
+  expect(clip.replace(/\r\n/g, "\n")).toBe(await text.inputValue());
+});
