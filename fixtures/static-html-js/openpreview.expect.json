@@ -1,0 +1,8 @@
+{
+  "title": "Static HTML + JS",
+  "category": "Static site",
+  "marker": "Static HTML JS fixture",
+  "markerColor": "rgb(236, 72, 153)",
+  "click": { "expect": "count: 1" },
+  "asset": "/app.js"
+}

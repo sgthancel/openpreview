@@ -1,0 +1,30 @@
+{
+  "name": "@openpreview/studio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 4000",
+    "build": "next build",
+    "start": "next start -p 4000"
+  },
+  "dependencies": {
+    "@openpreview/core": "workspace:*",
+    "@openpreview/detector": "workspace:*",
+    "@openpreview/diagnostics": "workspace:*",
+    "@openpreview/importer": "workspace:*",
+    "@openpreview/react": "workspace:*",
+    "@openpreview/runtime": "workspace:*",
+    "@vercel/sandbox": "^1.0.0",
+    "fflate": "^0.8.2",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

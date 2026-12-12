@@ -1,0 +1,9 @@
+{
+  "title": "Next.js App Router",
+  "category": "Next.js",
+  "marker": "Next App Router fixture",
+  "markerColor": "rgb(22, 163, 74)",
+  "click": { "expect": "count: 1" },
+  "navigate": { "path": "/about", "expect": "About Next page" },
+  "asset": "/mark.svg"
+}

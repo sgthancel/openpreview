@@ -1,0 +1,8 @@
+{
+  "title": "Static HTML + CSS",
+  "category": "Static site",
+  "marker": "Static HTML CSS fixture",
+  "markerColor": "rgb(124, 58, 237)",
+  "navigate": { "path": "/about.html", "expect": "About static page" },
+  "asset": "/img/logo.svg"
+}

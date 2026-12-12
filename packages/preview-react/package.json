@@ -1,0 +1,14 @@
+{
+  "name": "@openpreview/react",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "exports": { ".": "./src/index.tsx" },
+  "dependencies": {
+    "@openpreview/core": "workspace:*",
+    "@openpreview/importer": "workspace:*"
+  },
+  "peerDependencies": { "react": ">=18" }
+}

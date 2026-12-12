@@ -1,0 +1,7 @@
+{
+  "title": "React + Vite",
+  "category": "Vite",
+  "marker": "React Vite fixture",
+  "markerColor": "rgb(37, 99, 235)",
+  "click": { "expect": "count: 1" }
+}

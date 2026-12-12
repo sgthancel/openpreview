@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Static HTML + JS</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #111827; color: #f9fafb; display: grid; place-items: center; min-height: 100vh; }
+    .card { background: #1f2937; padding: 2rem 3rem; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,.4); text-align: center; }
+    #op-marker { color: rgb(236, 72, 153); }
+    button { background: #ec4899; color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+    button:hover { background: #db2777; }
+    ul { text-align: left; }
+    input { padding: .5rem; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="op-marker">Static HTML JS fixture</h1>
+    <button id="op-button">Increment</button>
+    <p id="op-result">count: 0</p>
+    <form id="todo-form"><input id="todo-input" placeholder="Add a todo" /> <button type="submit">Add</button></form>
+    <ul id="todo-list"></ul>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

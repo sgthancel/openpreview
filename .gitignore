@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+.env*
+!.env.example
+.vercel
+test-results
+playwright-report
+coverage
+fixtures/**/node_modules
+fixtures/**/.next
+fixtures/**/dist
+fixtures/**/.astro
+.openpreview-sessions
+*.tsbuildinfo

@@ -1,0 +1,23 @@
+{
+  "name": "openpreview",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source, framework-independent website preview infrastructure.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.11.1",
+  "scripts": {
+    "dev": "pnpm --filter @openpreview/studio dev",
+    "build": "pnpm --filter @openpreview/studio build",
+    "start": "pnpm --filter @openpreview/studio start",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "fflate": "^0.8.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
