@@ -114,10 +114,10 @@ export default function Studio() {
     launch(p);
   });
   const onSample = (s: Sample) => guard("sample", async () => {
-    const res = await fetch(`/api/fixtures?name=${s.name}`);
+    const res = await fetch(`/api/fixtures?name=${encodeURIComponent(s.name)}`);
     if (!res.ok) throw new Error("Sample not available");
     setModal(null);
-    launch(fromZip(new Uint8Array(await res.arrayBuffer()), s.name));
+    launch(fromZip(new Uint8Array(await res.arrayBuffer()), s.name.split("/").pop()!));
   });
 
   // Drag & drop: folders (via webkitGetAsEntry) or a ZIP.
@@ -297,7 +297,7 @@ export default function Studio() {
             <p>Regression fixtures bundled with OpenPreview. Each is an ordinary, unmodified project.</p>
             <div className="samples">
               {samples.map((s) => (
-                <button key={s.name} id={`sample-${s.name}`} className="sample" onClick={() => onSample(s)}>
+                <button key={s.name} id={`sample-${s.name.replace("/", "--")}`} className="sample" onClick={() => onSample(s)}>
                   <b>{s.title}</b><span>{s.category || s.name}</span>
                 </button>
               ))}

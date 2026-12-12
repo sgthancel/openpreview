@@ -1,0 +1,8 @@
+{
+  "title": "Express + React (full stack)",
+  "category": "Full stack",
+  "marker": "Express React fixture",
+  "markerColor": "rgb(202, 138, 4)",
+  "click": { "expect": "count: 1" },
+  "api": { "path": "/api/hello", "contains": "hello from express" }
+}

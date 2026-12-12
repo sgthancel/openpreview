@@ -1,0 +1,9 @@
+{
+  "title": "Vue + Vite",
+  "category": "Vue",
+  "marker": "Vue Vite fixture",
+  "markerColor": "rgb(66, 184, 131)",
+  "click": { "expect": "count: 1" },
+  "navigate": { "path": "/about", "expect": "About Vue page" },
+  "asset": "/leaf.svg"
+}

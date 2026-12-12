@@ -1,0 +1,20 @@
+---
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav><a href="/">Home</a> · <a href="/about">About</a></nav>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #faf5ff; }
+  main { min-height: 90vh; display: grid; place-items: center; }
+  .card { text-align: center; background: #fff; padding: 2rem 3rem; border-radius: 16px; }
+</style>

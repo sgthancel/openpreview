@@ -1,0 +1,7 @@
+{
+  "title": "Svelte 5 + Vite",
+  "category": "Svelte",
+  "marker": "Svelte Vite fixture",
+  "markerColor": "rgb(255, 62, 0)",
+  "click": { "expect": "count: 1" }
+}

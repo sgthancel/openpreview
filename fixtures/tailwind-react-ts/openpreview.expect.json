@@ -1,0 +1,8 @@
+{
+  "title": "Tailwind v4 + React + TypeScript",
+  "category": "Tailwind",
+  "marker": "Tailwind React TS fixture",
+  "markerColor": "rgb(124, 58, 237)",
+  "click": { "expect": "count: 1" },
+  "asset": "/bolt.svg"
+}

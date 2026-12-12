@@ -18,21 +18,36 @@ async function walk(dir: string, base = ""): Promise<{ path: string; data: Uint8
   return out;
 }
 
-/** GET /api/fixtures → list; GET /api/fixtures?name=react-vite → zip of that fixture. */
+async function dirs(dir: string): Promise<string[]> {
+  try {
+    return (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory() && !e.name.startsWith(".")).map((e) => e.name);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * GET /api/fixtures → list; GET /api/fixtures?name=react-vite → zip of that fixture.
+ * Sites dropped into fixtures/community/<name> are listed as "community/<name>".
+ */
 export async function GET(req: Request) {
   const name = new URL(req.url).searchParams.get("name");
   try {
     if (!name) {
-      const entries = await readdir(FIXTURES, { withFileTypes: true });
+      const names = [
+        ...(await dirs(FIXTURES)).filter((n) => n !== "community"),
+        ...(await dirs(path.join(FIXTURES, "community"))).map((n) => `community/${n}`),
+      ];
       const list = [];
-      for (const e of entries.filter((x) => x.isDirectory())) {
+      for (const n of names) {
         let meta: any = {};
-        try { meta = JSON.parse(await readFile(path.join(FIXTURES, e.name, "openpreview.expect.json"), "utf8")); } catch { /* none */ }
-        list.push({ name: e.name, title: meta.title ?? e.name, category: meta.category ?? "" });
+        try { meta = JSON.parse(await readFile(path.join(FIXTURES, n, "openpreview.expect.json"), "utf8")); } catch { /* none */ }
+        const community = n.startsWith("community/");
+        list.push({ name: n, title: meta.title ?? path.basename(n), category: meta.category ?? (community ? "Community" : "") });
       }
       return Response.json(list);
     }
-    if (!/^[\w.-]+$/.test(name)) return new Response("bad name", { status: 400 });
+    if (!/^(community\/)?[\w.-]+$/.test(name)) return new Response("bad name", { status: 400 });
     const dir = path.join(FIXTURES, name);
     await stat(dir);
     const files = (await walk(dir)).filter((f) => f.path !== "openpreview.expect.json");

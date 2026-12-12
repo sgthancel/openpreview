@@ -12,7 +12,8 @@ const IGNORE = /(^|\/)(node_modules|\.git|\.next|dist|\.astro)(\/|$)/;
 
 interface Expect {
   title?: string;
-  marker: string;
+  /** Absent for community smoke tests: then any visible page content counts. */
+  marker?: string;
   markerColor?: string;
   click?: { expect: string };
   navigate?: { path: string; expect: string };
@@ -20,14 +21,16 @@ interface Expect {
   asset?: string;
 }
 
+/** Curated fixtures need an expect file; community sites (fixtures/community/*) are included either way. */
 function collect(dir: string): string[] {
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).flatMap((n) => {
-    const full = path.join(dir, n);
-    if (!statSync(full).isDirectory()) return [];
-    if (existsSync(path.join(full, "openpreview.expect.json"))) return [full];
-    return n === "community" ? collect(full) : [];
-  });
+  const sub = (d: string) => readdirSync(d).filter((n) => !n.startsWith(".") && statSync(path.join(d, n)).isDirectory());
+  const curated = sub(dir)
+    .filter((n) => n !== "community" && existsSync(path.join(dir, n, "openpreview.expect.json")))
+    .map((n) => path.join(dir, n));
+  const communityDir = path.join(dir, "community");
+  const community = existsSync(communityDir) ? sub(communityDir).map((n) => path.join(communityDir, n)) : [];
+  return [...curated, ...community];
 }
 
 function zipDir(dir: string) {
@@ -61,7 +64,8 @@ async function startSession(request: APIRequestContext, name: string, zip: Buffe
 
 for (const dir of collect(ROOT)) {
   const name = path.basename(dir);
-  const exp: Expect = JSON.parse(readFileSync(path.join(dir, "openpreview.expect.json"), "utf8"));
+  const expectFile = path.join(dir, "openpreview.expect.json");
+  const exp: Expect = existsSync(expectFile) ? JSON.parse(readFileSync(expectFile, "utf8")) : { title: `Community: ${name}` };
 
   test(`${exp.title ?? name} [${name}]`, async ({ page, request }) => {
     const { ready, error, logTail, detected } = await startSession(request, name, zipDir(dir));
@@ -76,7 +80,15 @@ for (const dir of collect(ROOT)) {
       // Rendering + JS execution (marker is rendered by the framework for SPA fixtures).
       await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 180_000 });
       const marker = page.locator("#op-marker");
-      await expect(marker).toHaveText(exp.marker, { timeout: 120_000 });
+      if (exp.marker) {
+        await expect(marker).toHaveText(exp.marker, { timeout: 120_000 });
+      } else {
+        // Smoke test for sites without an expect file: something real must render.
+        await page.waitForLoadState("load");
+        await expect
+          .poll(() => page.evaluate(() => document.body?.innerText.trim().length ?? 0), { timeout: 120_000, message: "page rendered no visible text" })
+          .toBeGreaterThan(0);
+      }
 
       // Stylesheets actually applied.
       if (exp.markerColor) {

@@ -1,0 +1,9 @@
+{
+  "title": "Astro (multi-page)",
+  "category": "Astro",
+  "marker": "Astro fixture",
+  "markerColor": "rgb(188, 82, 238)",
+  "click": { "expect": "count: 1" },
+  "navigate": { "path": "/about", "expect": "About Astro page" },
+  "asset": "/star.svg"
+}
