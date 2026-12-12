@@ -1,0 +1,14 @@
+{
+  "title": "Grow Together",
+  "category": "Community",
+  "marker": "Grow food. Grow closer.",
+  "markerColor": "rgb(23, 63, 43)",
+  "click": {
+    "expect": "Harvest logged for Plot 04 — Sunrise Beds."
+  },
+  "navigate": {
+    "path": "/about",
+    "expect": "A better harvest starts with neighbors."
+  },
+  "asset": "/images/community-garden.jpg"
+}

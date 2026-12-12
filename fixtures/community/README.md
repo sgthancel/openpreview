@@ -42,3 +42,12 @@ Every field is optional. The `#op-*` checks require those ids in the site. For a
 you would rather not touch, use only `asset` and `api`, or rely on the smoke test.
 
 Delete `node_modules`, `.next` and `dist` before copying a site in (they are git-ignored anyway).
+
+## Current community sites
+
+| Folder | Stack | Notes |
+|---|---|---|
+| `grow-together-garden/` | React 19 + Vite 7 + TypeScript + React Router | Community garden planner. Its photo (`public/images/community-garden.jpg`) is from Unsplash and is covered by the Unsplash License, not this repository's MIT license. |
+| `harvest-table/` | React 19 + Vite 6 + TypeScript + Tailwind v4 + React Router | Recipe browser with search, filters and favourites. All artwork is local SVG. |
+
+Assets inside community sites keep their own licenses; note any third-party asset here when adding a site.

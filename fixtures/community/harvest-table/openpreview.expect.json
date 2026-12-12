@@ -1,0 +1,9 @@
+{
+  "title": "Harvest Table",
+  "category": "Community",
+  "marker": "Good food, every day.",
+  "markerColor": "rgb(34, 74, 54)",
+  "click": { "expect": "Featured recipe saved!" },
+  "navigate": { "path": "/about", "expect": "Welcome to our kitchen." },
+  "asset": "/logo.svg"
+}
