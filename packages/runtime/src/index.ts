@@ -5,11 +5,12 @@ import { diagnose } from "./diagnostics";
 import { STATIC_SERVER_PATH, STATIC_SERVER_SOURCE } from "./static-server";
 import type { RuntimeAdapter, RuntimeSession } from "./types";
 import { localAdapter } from "./adapters/local";
-import { vercelSandboxAdapter } from "./adapters/vercel-sandbox";
+import { createVercelSandboxAdapter, vercelCredentialsFromEnv, vercelSandboxAdapter } from "./adapters/vercel-sandbox";
 
 export * from "./types";
 export { diagnose } from "./diagnostics";
-export { localAdapter, vercelSandboxAdapter };
+export { localAdapter, vercelSandboxAdapter, createVercelSandboxAdapter, vercelCredentialsFromEnv };
+export type { VercelCredentials, VercelSandboxAdapterOptions } from "./adapters/vercel-sandbox";
 export { STATIC_SERVER_SOURCE, STATIC_SERVER_PATH };
 
 export const adapters: Record<string, RuntimeAdapter> = {
@@ -17,8 +18,12 @@ export const adapters: Record<string, RuntimeAdapter> = {
   local: localAdapter,
 };
 
-/** Pick an adapter: explicit name → env OPENPREVIEW_RUNTIME → first available (sandbox preferred). */
-export function selectAdapter(name?: string): RuntimeAdapter {
+/** Pick an adapter: an adapter instance → explicit name → env OPENPREVIEW_RUNTIME → first available (sandbox preferred). */
+export function selectAdapter(name?: string | RuntimeAdapter): RuntimeAdapter {
+  if (name && typeof name === "object") {
+    if (!name.available()) throw new Error(`Runtime adapter "${name.name}" is not available in this environment.`);
+    return name;
+  }
   const wanted = name || process.env.OPENPREVIEW_RUNTIME;
   if (wanted) {
     const a = adapters[wanted];
@@ -32,7 +37,8 @@ export function selectAdapter(name?: string): RuntimeAdapter {
 }
 
 export interface RunOptions {
-  adapter?: string;
+  /** An adapter name from `adapters`, or an adapter instance (e.g. from `createVercelSandboxAdapter`). */
+  adapter?: string | RuntimeAdapter;
   env?: Record<string, string>;
   /** Max time a session may live. */
   sessionTimeoutMs?: number;
@@ -64,9 +70,11 @@ async function waitForHttp(url: string, timeoutMs: number, alive: () => boolean,
  */
 export async function runPreview(
   project: Project,
-  emit: (e: PreviewEvent) => void,
+  hostEmit: (e: PreviewEvent) => void,
   opts: RunOptions = {},
 ): Promise<{ session: RuntimeSession; url: string; detection: DetectionResult; adapter: string }> {
+  // A throwing host callback must not abort the pipeline or skip session cleanup.
+  const emit = (e: PreviewEvent) => { try { hostEmit(e); } catch { /* host's problem */ } };
   const t = () => Date.now();
   const logBuf: string[] = [];
   const log = (level: "info" | "success" | "warn" | "error" | "stdout" | "stderr", message: string) => {
@@ -74,6 +82,11 @@ export async function runPreview(
     emit({ type: "log", level, message, at: t() });
   };
   let phase = "detect";
+  const checkAborted = () => { if (opts.signal?.aborted) throw new Error("aborted"); };
+  const aborted = new Promise<number>((resolve) => {
+    if (opts.signal?.aborted) resolve(-2);
+    else opts.signal?.addEventListener("abort", () => resolve(-2), { once: true });
+  });
   let session: RuntimeSession | null = null;
 
   try {
@@ -94,6 +107,7 @@ export async function runPreview(
     session = await adapter.create({ timeoutMs: opts.sessionTimeoutMs ?? 30 * 60_000 });
     emit({ type: "step", step: "create_sandbox", status: "done", message: session.id, at: t() });
 
+    checkAborted();
     phase = "upload";
     emit({ type: "step", step: "upload", status: "start", at: t() });
     const rootFiles = project.files
@@ -105,6 +119,7 @@ export async function runPreview(
     await session.writeFiles(rootFiles);
     emit({ type: "step", step: "upload", status: "done", message: `${rootFiles.length} files`, at: t() });
 
+    checkAborted();
     const onLog = (stream: "stdout" | "stderr", text: string) => log(stream, text);
     const userEnv = opts.env ?? {};
 
@@ -127,11 +142,14 @@ export async function runPreview(
       const code = await Promise.race([
         session.exec(install, { onLog, env: userEnv }),
         sleep(opts.installTimeoutMs ?? 8 * 60_000).then(() => -1),
+        aborted,
       ]);
+      if (code === -2) throw new Error("aborted");
       if (code !== 0) throw new Error(code === -1 ? "Dependency installation timed out." : `Dependency installation failed (exit ${code}).`);
       emit({ type: "step", step: "install", status: "done", at: t() });
     }
 
+    checkAborted();
     phase = "start";
     const dev = resolveCommand(detection.dev, session.port);
     emit({ type: "step", step: "start", status: "start", message: `${dev.cmd} ${dev.args.join(" ")}`, at: t() });

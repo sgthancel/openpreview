@@ -1,6 +1,6 @@
 {
   "name": "@openverb/preview-runtime",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "author": "sgthancel",
   "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/runtime#readme",
@@ -69,10 +69,14 @@
     "@openverb/preview-importer": "workspace:^"
   },
   "peerDependencies": {
-    "@vercel/sandbox": ">=1.0.0"
+    "@vercel/sandbox": "^1.0.0",
+    "@vercel/functions": ">=2.0.0"
   },
   "peerDependenciesMeta": {
     "@vercel/sandbox": {
+      "optional": true
+    },
+    "@vercel/functions": {
       "optional": true
     }
   },

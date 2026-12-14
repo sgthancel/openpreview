@@ -41,6 +41,22 @@ Pick one with `runPreview(project, emit, { adapter: "local" })` or `OPENPREVIEW_
 otherwise the first available adapter is used. Other providers (Docker, WebContainers, other
 cloud sandboxes) implement the `RuntimeAdapter` interface exported here.
 
+`adapter` also takes an adapter instance. On Vercel Functions, where the OIDC token is not in
+`process.env`, the default `vercel-sandbox` adapter reads it with `getVercelOidcToken()` if
+`@vercel/functions` is installed. To supply credentials yourself (per call, never stored):
+
+```ts
+import { createVercelSandboxAdapter, runPreview } from "@openverb/preview-runtime";
+
+const adapter = createVercelSandboxAdapter({
+  credentials: async () => ({ token, teamId, projectId }),
+});
+await runPreview(project, emit, { adapter, signal: request.signal });
+```
+
+`signal` cancels the run between steps and during install, and the session is always stopped
+on failure, even if your `emit` callback throws. Supports `@vercel/sandbox` 1.x.
+
 ## Endpoint for `@openverb/preview-react`
 
 The React hook expects a server endpoint that takes a ZIP and streams NDJSON events. In a
