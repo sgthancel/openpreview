@@ -1,0 +1,188 @@
+{
+  "namespace": "openverb.preview",
+  "version": "0.1.0",
+  "description": "Verbs for previewing a website project with OpenPreview: import it, detect its framework, run its own dev server, look at the running site, test its pages, change its files and stop it. Each verb says what it touches in `effects`: read (looks only), external (starts or changes a running process or sandbox).",
+  "verbs": [
+    {
+      "name": "preview.import",
+      "category": "project",
+      "description": "Load a project so it can be previewed: a folder or ZIP on this machine, a public GitHub repository, or files given inline. Returns a project_id for the other verbs. Reads only; runs nothing.",
+      "effects": "read",
+      "params": {
+        "source": {
+          "type": "enum",
+          "enum": ["folder", "zip", "github", "files"],
+          "description": "Where the project comes from.",
+          "required": true
+        },
+        "path": {
+          "type": "string",
+          "description": "For folder or zip: a path on this machine. Must be inside a root the host allows.",
+          "required": false
+        },
+        "url": {
+          "type": "string",
+          "description": "For github: a repository URL, e.g. 'https://github.com/owner/repo' or '.../tree/main/subdir'.",
+          "required": false
+        },
+        "files": {
+          "type": "object",
+          "description": "For files: an object mapping each file path to its text content, e.g. { \"index.html\": \"<h1>Hi</h1>\" }.",
+          "required": false
+        },
+        "name": {
+          "type": "string",
+          "description": "A display name for the project.",
+          "required": false
+        }
+      },
+      "returns": {
+        "project_id": { "type": "string", "description": "Handle for this project in later calls." },
+        "name": { "type": "string", "description": "The project's name." },
+        "file_count": { "type": "number", "description": "How many files were imported." },
+        "files": { "type": "array<string>", "description": "The first 200 file paths." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.detect",
+      "category": "project",
+      "description": "Work out what an imported project is and how to run it: framework, package manager, install and dev commands, and anything that will stop it from running (blockers) or may break it (warnings). Reads only.",
+      "effects": "read",
+      "params": {
+        "project_id": { "type": "string", "description": "From preview.import.", "required": true }
+      },
+      "returns": {
+        "framework": { "type": "string", "description": "e.g. next, vite, astro, static, sveltekit, nuxt, angular, remix, gatsby, cra, node, unknown." },
+        "label": { "type": "string", "description": "Human-readable stack, e.g. 'React + Vite · TypeScript · Tailwind'." },
+        "package_manager": { "type": "string", "description": "npm, pnpm, yarn, bun or none." },
+        "install": { "type": "string", "description": "The install command, or null when nothing needs installing." },
+        "dev": { "type": "string", "description": "The dev server command, or null when the project can't be run." },
+        "runnable": { "type": "boolean", "description": "False when there are blockers." },
+        "warnings": { "type": "array<string>", "description": "Things that may break the preview." },
+        "blockers": { "type": "array<string>", "description": "Things that stop it from running." },
+        "env_keys_required": { "type": "array<string>", "description": "Environment variables the project reads." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.start",
+      "category": "session",
+      "description": "Install the project's dependencies and start its own dev server in an isolated runtime, then wait until it answers. Takes from seconds (static) to a few minutes (Next.js). Returns the preview URL. Starts processes or a paid sandbox, so a host may ask before running it.",
+      "effects": "external",
+      "params": {
+        "project_id": { "type": "string", "description": "From preview.import.", "required": true },
+        "adapter": { "type": "string", "description": "Runtime to use, e.g. 'local' or 'vercel-sandbox'. Defaults to the host's choice.", "required": false },
+        "env": { "type": "object", "description": "Environment variables for the project's dev server, as string values.", "required": false }
+      },
+      "returns": {
+        "session_id": { "type": "string", "description": "Handle for this running preview." },
+        "url": { "type": "string", "description": "The URL the site is served at." },
+        "adapter": { "type": "string", "description": "The runtime it runs in." },
+        "framework": { "type": "string", "description": "The detected framework." },
+        "duration_ms": { "type": "number", "description": "How long starting took." }
+      },
+      "destructive": false,
+      "requires_confirmation": true
+    },
+    {
+      "name": "preview.inspect",
+      "category": "session",
+      "description": "Look at one page of a running preview: its HTTP status, title and visible text, and whether it shows a build or runtime error. Use it after starting or changing files to check what a visitor would see. Reads only.",
+      "effects": "read",
+      "params": {
+        "session_id": { "type": "string", "description": "From preview.start.", "required": true },
+        "path": { "type": "string", "description": "The page to load, e.g. '/about'. Defaults to '/'.", "required": false }
+      },
+      "returns": {
+        "url": { "type": "string", "description": "The URL that was loaded." },
+        "status": { "type": "number", "description": "HTTP status." },
+        "title": { "type": "string", "description": "The page's <title>, if any." },
+        "text": { "type": "string", "description": "The start of the page's visible text (up to 800 characters)." },
+        "has_error": { "type": "boolean", "description": "True when the page is a server error or a framework error overlay." },
+        "recent_errors": { "type": "array<string>", "description": "Error lines from the dev server's recent output." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.test",
+      "category": "session",
+      "description": "Load several pages of a running preview and report which ones work: a page passes when it answers below HTTP 400 and shows no error. Reads only.",
+      "effects": "read",
+      "params": {
+        "session_id": { "type": "string", "description": "From preview.start.", "required": true },
+        "paths": { "type": "array<string>", "description": "Pages to check, e.g. ['/', '/about']. Defaults to ['/'].", "required": false }
+      },
+      "returns": {
+        "results": { "type": "array<object>", "description": "One per page: path, status, ok, title, error." },
+        "passed": { "type": "number", "description": "Pages that passed." },
+        "failed": { "type": "number", "description": "Pages that failed." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.logs",
+      "category": "session",
+      "description": "The most recent output of a preview: install and dev server logs, newest last. Use it to find out why a start failed or a page errors. Reads only.",
+      "effects": "read",
+      "params": {
+        "session_id": { "type": "string", "description": "From preview.start (or the failed start's session_id).", "required": true },
+        "lines": { "type": "number", "description": "How many lines, newest last. Defaults to 80, at most 500.", "required": false }
+      },
+      "returns": {
+        "lines": { "type": "array<string>", "description": "Log lines." },
+        "status": { "type": "string", "description": "starting, ready, failed or stopped." },
+        "diagnosis": { "type": "object", "description": "For a failed start: category, summary and hint." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.update",
+      "category": "session",
+      "description": "Write changed files into a running preview. The dev server reloads them, usually within a second or two; a changed package.json needs a restart (stop, then start) instead. Changes the running preview, not the imported project.",
+      "effects": "external",
+      "params": {
+        "session_id": { "type": "string", "description": "From preview.start.", "required": true },
+        "files": { "type": "object", "description": "An object mapping each file path to its new text content.", "required": true }
+      },
+      "returns": {
+        "written": { "type": "number", "description": "How many files were written." },
+        "needs_restart": { "type": "boolean", "description": "True when a change (e.g. package.json) needs a restart to take effect." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.stop",
+      "category": "session",
+      "description": "Stop a running preview and free its runtime. Its URL stops working.",
+      "effects": "external",
+      "params": {
+        "session_id": { "type": "string", "description": "From preview.start.", "required": true }
+      },
+      "returns": {
+        "stopped": { "type": "boolean", "description": "True when a running preview was stopped." }
+      },
+      "destructive": true,
+      "requires_confirmation": false
+    },
+    {
+      "name": "preview.list",
+      "category": "session",
+      "description": "The imported projects and the previews started in this executor, with their status and URLs. Reads only.",
+      "effects": "read",
+      "params": {},
+      "returns": {
+        "projects": { "type": "array<object>", "description": "project_id, name, file_count." },
+        "sessions": { "type": "array<object>", "description": "session_id, project_id, status, url, adapter, started_at." }
+      },
+      "destructive": false,
+      "requires_confirmation": false
+    }
+  ]
+}

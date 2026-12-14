@@ -1,0 +1,75 @@
+{
+  "name": "@openverb/preview",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "sgthancel",
+  "description": "OpenPreview as OpenVerb verbs: let an AI agent import a website project, run its own dev server, inspect and test the running site, change its files and stop it, under a policy you set, with a receipt for every action.",
+  "homepage": "https://github.com/sgthancel/openpreview/tree/main/packages/openverb-preview#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openpreview.git",
+    "directory": "packages/openverb-preview"
+  },
+  "bugs": {
+    "url": "https://github.com/sgthancel/openpreview/issues"
+  },
+  "keywords": [
+    "openverb",
+    "openpreview",
+    "website-preview",
+    "ai-agent",
+    "verbs",
+    "dev-server",
+    "sandbox",
+    "ai-coding"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "openverb.preview.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openverb.preview.json": "./openverb.preview.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./openverb.preview.json": "./openverb.preview.json",
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "tsup"
+  },
+  "dependencies": {
+    "@openverb/preview-core": "workspace:^",
+    "@openverb/preview-detector": "workspace:^",
+    "@openverb/preview-importer": "workspace:^",
+    "@openverb/preview-runtime": "workspace:^",
+    "openverb": "^0.1.0"
+  }
+}

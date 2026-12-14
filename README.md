@@ -135,6 +135,7 @@ packages/
   detector/      @openverb/preview-detector  framework, package manager, commands, blockers
   runtime/       @openverb/preview-runtime   pipeline, runtime adapters, diagnostics
   preview-react/ @openverb/preview-react     <OpenPreview/> iframe + usePreviewSession hook
+  openverb-preview/ @openverb/preview       OpenVerb verbs for AI agents
 apps/studio/     Next.js Preview Studio (deployable to Vercel)
 fixtures/        regression websites; fixtures/community/ = sites from other agents
 tests/           unit (vitest) and compatibility/e2e (Playwright)
@@ -142,7 +143,7 @@ tests/           unit (vitest) and compatibility/e2e (Playwright)
 
 ## Packages
 
-OpenPreview ships as five small packages on npm under the `@openverb` scope. Install only
+OpenPreview ships as six small packages on npm under the `@openverb` scope. Install only
 what you need:
 
 | Package | What it does | Runs in |
@@ -151,6 +152,7 @@ what you need:
 | [`@openverb/preview-react`](packages/preview-react) | `<OpenPreview/>` component and `usePreviewSession` hook | React |
 | [`@openverb/preview-importer`](packages/importer) | folder, ZIP and GitHub import | browser + Node |
 | [`@openverb/preview-detector`](packages/detector) | framework and command detection only | anywhere |
+| [`@openverb/preview`](packages/openverb-preview) | OpenVerb verbs so AI agents can drive previews | Node (server) |
 | [`@openverb/preview-core`](packages/core) | shared types (installed automatically) | anywhere |
 
 Each ships ESM, CommonJS and TypeScript types. A typical web app installs:
@@ -228,17 +230,18 @@ agents. See [`fixtures/community/README.md`](fixtures/community/README.md).
 Other welcome contributions: framework support, runtime adapters, security hardening,
 diagnostics, browser tests, docs and integration examples.
 
-## OpenPreview and OpenVerb (proposed)
+## OpenPreview and OpenVerb
 
 Previewing a website is a sequence of executable operations: import, detect, install,
-start, open, inspect, test, stop. A proposed `@openverb/preview` library would expose them
-as [OpenVerb](https://www.openverb.org) actions (`preview.import`, `preview.detect`,
-`preview.install`, `preview.start`, `preview.inspect`, `preview.test`, `preview.stop`…),
-so AI agents could drive previews through governed actions with policies and receipts,
-and `.ov` documents could describe portable preview and test workflows.
+start, inspect, test, stop. [`@openverb/preview`](packages/openverb-preview) exposes them as
+[OpenVerb](https://www.openverb.org) actions (`preview.import`, `preview.detect`,
+`preview.start`, `preview.inspect`, `preview.test`, `preview.logs`, `preview.update`,
+`preview.stop`, `preview.list`), so AI agents drive previews through governed actions: a
+policy limits what they may read and run, verbs that start runtimes ask for confirmation, and
+every action leaves a receipt.
 
-This integration is **optional and not built yet**. The engine works on its own, and will
-keep working without OpenVerb.
+The integration is **optional**. The engine works on its own, and keeps working without
+OpenVerb. `.ov` documents describing portable preview and test workflows are next.
 
 ## Principles
 
@@ -264,7 +267,8 @@ rebuild preview infrastructure.
 - [ ] Surface in-page build errors (Vite / Next overlays) in the execution log
 - [x] Publishable `@openverb/preview-*` packages (ESM, CJS, types), tested from tarballs
 - [x] Published to npm (v0.1.0)
-- [ ] Optional OpenVerb integration and `.ov` preview workflows
+- [x] Optional OpenVerb integration (`@openverb/preview`)
+- [ ] `.ov` preview and test workflows
 - [ ] First integration: FolderCopilot
 
 ## License

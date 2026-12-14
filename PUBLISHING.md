@@ -1,6 +1,6 @@
 # Publishing the npm packages
 
-OpenPreview is published as five packages under the `@openverb` npm scope:
+OpenPreview is published as six packages under the `@openverb` npm scope:
 
 | Package | Folder |
 |---|---|
@@ -9,6 +9,7 @@ OpenPreview is published as five packages under the `@openverb` npm scope:
 | `@openverb/preview-detector` | `packages/detector` |
 | `@openverb/preview-runtime` | `packages/runtime` |
 | `@openverb/preview-react` | `packages/preview-react` |
+| `@openverb/preview` | `packages/openverb-preview` |
 
 All five share one version number and are released together.
 
